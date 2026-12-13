@@ -1,0 +1,11 @@
+# Java build artifacts
+backend/bin/
+*.class
+
+# Windows / OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Log files
+*.log

@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "name": "medivault-web",
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/.*",
+      "dest": "/index.html"
+    }
+  ]
+}
