@@ -28,6 +28,7 @@ public class MediVaultServer {
     private static final UserDAO userDAO = new UserDAO();
     private static final PatientDAO patientDAO = new PatientDAO();
     private static final DoctorDAO doctorDAO = new DoctorDAO();
+    private static final HospitalDAO hospitalDAO = new HospitalDAO();
     private static final MedicalRecordDAO recordDAO = new MedicalRecordDAO();
     private static final ConsentDAO consentDAO = new ConsentDAO();
     private static final AppointmentDAO appointmentDAO = new AppointmentDAO();
@@ -64,6 +65,7 @@ public class MediVaultServer {
         server.createContext("/api/status", new StatusHandler());
         server.createContext("/api/auth/login", new LoginHandler());
         server.createContext("/api/auth/register", new RegisterHandler());
+        server.createContext("/api/hospitals", new HospitalsHandler());
         server.createContext("/api/doctors", new DoctorsHandler());
         server.createContext("/api/admin/doctors", new AdminDoctorsHandler());
         server.createContext("/api/consent/generate", new ConsentGenerateHandler());
@@ -209,6 +211,9 @@ public class MediVaultServer {
                     userMap.put("bloodGroup", p.getBloodGroup());
                     userMap.put("allergies", p.getAllergies());
                 } else if (user instanceof Doctor d) {
+                    userMap.put("hospitalId", d.getHospitalId());
+                    userMap.put("hospitalName", d.getHospitalName());
+                    userMap.put("department", d.getDepartment());
                     userMap.put("specialization", d.getSpecialization());
                     userMap.put("licenseNo", d.getLicenseNo());
                 }
@@ -272,10 +277,12 @@ public class MediVaultServer {
                     sendJsonResponse(exchange, 201, res);
 
                 } else if ("DOCTOR".equals(role)) {
-                    String spec = b.has("specialization") ? b.get("specialization").getAsString().trim() : "General";
+                    int hospitalId = b.has("hospitalId") && !b.get("hospitalId").isJsonNull() ? b.get("hospitalId").getAsInt() : 1;
+                    String dept = b.has("department") ? b.get("department").getAsString().trim() : "Physician";
+                    String spec = b.has("specialization") ? b.get("specialization").getAsString().trim() : dept;
                     String license = b.has("licenseNo") ? b.get("licenseNo").getAsString().trim() : "";
 
-                    int userId = doctorDAO.register(name, email, password, spec, license);
+                    int userId = doctorDAO.register(name, email, password, hospitalId, dept, spec, license);
                     Map<String, Object> res = new HashMap<>();
                     res.put("success", true);
                     res.put("userId", userId);
@@ -294,18 +301,47 @@ public class MediVaultServer {
         }
     }
 
-    /** /api/doctors - List approved doctors for booking dropdown */
+    /** /api/hospitals - List/search partner hospitals with their 5 departments */
+    static class HospitalsHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (handlePreflight(exchange)) return;
+            try {
+                Map<String, String> query = parseQueryParams(exchange.getRequestURI().getQuery());
+                String q = query.getOrDefault("q", "");
+                List<Hospital> hospitals = hospitalDAO.search(q);
+                sendJsonResponse(exchange, 200, hospitals);
+            } catch (SQLException e) {
+                sendError(exchange, 500, e.getMessage());
+            }
+        }
+    }
+
+    /** /api/doctors - List approved doctors (optionally filtered by hospitalId & department) */
     static class DoctorsHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange exchange) throws IOException {
             if (handlePreflight(exchange)) return;
             try {
-                List<Doctor> doctors = doctorDAO.findAll();
+                Map<String, String> query = parseQueryParams(exchange.getRequestURI().getQuery());
+                Integer hospitalId = null;
+                if (query.containsKey("hospitalId") && !query.get("hospitalId").isBlank()) {
+                    hospitalId = Integer.parseInt(query.get("hospitalId"));
+                }
+                String department = query.getOrDefault("department", "");
+
+                List<Doctor> doctors = (hospitalId != null || !department.isBlank())
+                    ? doctorDAO.findByHospitalAndDepartment(hospitalId, department)
+                    : doctorDAO.findAll();
+
                 List<Map<String, Object>> list = new ArrayList<>();
                 for (Doctor d : doctors) {
                     Map<String, Object> m = new HashMap<>();
                     m.put("id", d.getUserId());
                     m.put("name", d.getName());
+                    m.put("hospitalId", d.getHospitalId());
+                    m.put("hospitalName", d.getHospitalName());
+                    m.put("department", d.getDepartment());
                     m.put("specialization", d.getSpecialization());
                     m.put("licenseNo", d.getLicenseNo());
                     list.add(m);

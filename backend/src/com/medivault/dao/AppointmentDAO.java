@@ -9,6 +9,18 @@ import java.util.List;
 
 public class AppointmentDAO {
 
+    private static final String BASE_SELECT =
+        "SELECT a.appointment_id, a.patient_id, up.name AS patient_name, " +
+        "a.doctor_id, ud.name AS doctor_name, " +
+        "COALESCE(h.name, 'MediCare City Hospital') AS hospital_name, " +
+        "COALESCE(d.department, 'Physician') AS department, " +
+        "a.appointment_date, a.time_slot, a.reason, a.status " +
+        "FROM appointments a " +
+        "JOIN users up ON a.patient_id = up.user_id " +
+        "JOIN users ud ON a.doctor_id = ud.user_id " +
+        "LEFT JOIN doctors d ON a.doctor_id = d.user_id " +
+        "LEFT JOIN hospitals h ON d.hospital_id = h.hospital_id ";
+
     public int createAppointment(int patientId, int doctorId, String date, String timeSlot, String reason) throws SQLException {
         String sql = "INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, reason, status) " +
                      "VALUES (?, ?, ?, ?, ?, 'PENDING')";
@@ -30,12 +42,7 @@ public class AppointmentDAO {
     }
 
     public List<Appointment> findByPatient(int patientId) throws SQLException {
-        String sql = "SELECT a.appointment_id, a.patient_id, up.name AS patient_name, " +
-                     "a.doctor_id, ud.name AS doctor_name, a.appointment_date, a.time_slot, a.reason, a.status " +
-                     "FROM appointments a " +
-                     "JOIN users up ON a.patient_id = up.user_id " +
-                     "JOIN users ud ON a.doctor_id = ud.user_id " +
-                     "WHERE a.patient_id = ? ORDER BY a.appointment_date DESC, a.appointment_id DESC";
+        String sql = BASE_SELECT + "WHERE a.patient_id = ? ORDER BY a.appointment_date DESC, a.appointment_id DESC";
         List<Appointment> list = new ArrayList<>();
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -50,12 +57,7 @@ public class AppointmentDAO {
     }
 
     public List<Appointment> findByDoctor(int doctorId) throws SQLException {
-        String sql = "SELECT a.appointment_id, a.patient_id, up.name AS patient_name, " +
-                     "a.doctor_id, ud.name AS doctor_name, a.appointment_date, a.time_slot, a.reason, a.status " +
-                     "FROM appointments a " +
-                     "JOIN users up ON a.patient_id = up.user_id " +
-                     "JOIN users ud ON a.doctor_id = ud.user_id " +
-                     "WHERE a.doctor_id = ? ORDER BY a.appointment_date DESC, a.appointment_id DESC";
+        String sql = BASE_SELECT + "WHERE a.doctor_id = ? ORDER BY a.appointment_date DESC, a.appointment_id DESC";
         List<Appointment> list = new ArrayList<>();
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -86,6 +88,8 @@ public class AppointmentDAO {
             rs.getString("patient_name"),
             rs.getInt("doctor_id"),
             rs.getString("doctor_name"),
+            rs.getString("hospital_name"),
+            rs.getString("department"),
             rs.getString("appointment_date"),
             rs.getString("time_slot"),
             rs.getString("reason"),

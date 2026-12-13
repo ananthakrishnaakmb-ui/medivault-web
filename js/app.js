@@ -3,6 +3,30 @@
    Connected to Java REST Backend with MySQL (medivault_web)
    ========================================================================== */
 
+// 2 Partner Hospitals & 5 Standard Clinical Departments
+const INITIAL_HOSPITALS = [
+  {
+    hospitalId: 1,
+    name: "MediCare City Hospital",
+    location: "Kochi, Kerala",
+    description: "Multi-Specialty Tertiary Care • 5 Specialty Departments"
+  },
+  {
+    hospitalId: 2,
+    name: "Apollo Metro Medical Center",
+    location: "Trivandrum, Kerala",
+    description: "Super-Specialty Institute • 24/7 Emergency & Outpatient Care"
+  }
+];
+
+const CLINICAL_DEPARTMENTS = [
+  { name: "Physician",  icon: "🩺", subtitle: "General Medicine" },
+  { name: "Cardiac",    icon: "❤️", subtitle: "Heart & Vascular Care" },
+  { name: "Gynecology", icon: "🤱", subtitle: "Women's Health" },
+  { name: "Ortho",      icon: "🦴", subtitle: "Bone & Joint Care" },
+  { name: "Nephrology", icon: "🫘", subtitle: "Kidney & Renal Care" }
+];
+
 // Initial Seed Data (Fallback for local offline demo)
 const INITIAL_USERS = [
   {
@@ -24,6 +48,9 @@ const INITIAL_USERS = [
     password: "pass123",
     role: "DOCTOR",
     status: "APPROVED",
+    hospitalId: 1,
+    hospitalName: "MediCare City Hospital",
+    department: "Physician",
     specialization: "General Physician",
     licenseNo: "DOC-1024"
   },
@@ -42,7 +69,10 @@ const INITIAL_USERS = [
     password: "pass123",
     role: "DOCTOR",
     status: "PENDING",
-    specialization: "Cardiologist",
+    hospitalId: 2,
+    hospitalName: "Apollo Metro Medical Center",
+    department: "Cardiac",
+    specialization: "Interventional Cardiologist",
     licenseNo: "DOC-9081"
   },
   {
@@ -56,7 +86,16 @@ const INITIAL_USERS = [
     dob: "2006-08-30",
     bloodGroup: "O+",
     allergies: "None recorded"
-  }
+  },
+  { id: 101, name: "Dr. Arjun Menon",      email: "arjun.cardiac@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Cardiac",    specialization: "Senior Cardiologist",         licenseNo: "DOC-2102" },
+  { id: 102, name: "Dr. Meera Iyer",       email: "meera.gyn@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Gynecology", specialization: "Obstetrician & Gynecologist", licenseNo: "DOC-2103" },
+  { id: 103, name: "Dr. Vikram Rao",       email: "vikram.ortho@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Ortho",      specialization: "Orthopedic Surgeon",          licenseNo: "DOC-2104" },
+  { id: 104, name: "Dr. Kavitha Das",      email: "kavitha.nephro@medivault.com", password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Nephrology", specialization: "Consultant Nephrologist",     licenseNo: "DOC-2105" },
+  { id: 105, name: "Dr. Rohan Kurian",     email: "rohan.physician@medivault.com",password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center", department: "Physician",  specialization: "Internal Medicine",           licenseNo: "DOC-3101" },
+  { id: 106, name: "Dr. Priya Varma",      email: "priya.cardiac@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center", department: "Cardiac",    specialization: "Chief Cardiologist",          licenseNo: "DOC-3102" },
+  { id: 107, name: "Dr. Anitha Krishnan",  email: "anitha.gyn@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center", department: "Gynecology", specialization: "Senior Gynecologist",         licenseNo: "DOC-3103" },
+  { id: 108, name: "Dr. Siddharth Pillai", email: "siddharth.ortho@medivault.com",password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center", department: "Ortho",      specialization: "Joint & Spine Specialist",    licenseNo: "DOC-3104" },
+  { id: 109, name: "Dr. Deepa Menon",      email: "deepa.nephro@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center", department: "Nephrology", specialization: "Renal Care Specialist",       licenseNo: "DOC-3105" }
 ];
 
 const INITIAL_RECORDS = [
@@ -117,8 +156,13 @@ const State = {
       storedUsers = [];
     }
     INITIAL_USERS.forEach(initU => {
-      if (!storedUsers.some(u => u.email.toLowerCase() === initU.email.toLowerCase())) {
+      const existing = storedUsers.find(u => u.email.toLowerCase() === initU.email.toLowerCase());
+      if (!existing) {
         storedUsers.push(initU);
+      } else if (initU.role === "DOCTOR" && !existing.hospitalId) {
+        existing.hospitalId = initU.hospitalId;
+        existing.hospitalName = initU.hospitalName;
+        existing.department = initU.department;
       }
     });
     localStorage.setItem("mv_users", JSON.stringify(storedUsers));
@@ -476,6 +520,9 @@ const Auth = {
 
   async registerDoctor(data) {
     const cleanEmail = (data.email || "").trim();
+    const hospId = parseInt(data.hospitalId || "1");
+    const hospObj = INITIAL_HOSPITALS.find(h => h.hospitalId === hospId) || INITIAL_HOSPITALS[0];
+    const dept = (data.department || "Physician").trim();
     const newDoctor = {
       id: Date.now(),
       name: data.name.trim(),
@@ -483,7 +530,10 @@ const Auth = {
       password: data.password,
       role: "DOCTOR",
       status: "PENDING",
-      specialization: (data.specialization || "General").trim(),
+      hospitalId: hospId,
+      hospitalName: hospObj.name,
+      department: dept,
+      specialization: (data.specialization || dept).trim(),
       licenseNo: (data.licenseNo || "").trim()
     };
 
@@ -494,6 +544,8 @@ const Auth = {
           name: newDoctor.name,
           email: newDoctor.email,
           password: newDoctor.password,
+          hospitalId: newDoctor.hospitalId,
+          department: newDoctor.department,
           specialization: newDoctor.specialization,
           licenseNo: newDoctor.licenseNo
         });
@@ -525,10 +577,20 @@ const Auth = {
   }
 };
 
+const formatDoctorName = name => {
+  const n = (name || "").trim();
+  return n.toLowerCase().startsWith("dr.") ? n : `Dr. ${n}`;
+};
+
 // ==========================================================================
 // Patient Portal
 // ==========================================================================
 const PatientPortal = {
+  hospitalsList: [],
+  hospitalDoctors: [],
+  selectedHospital: null,
+  selectedDepartment: null,
+
   async render() {
     const p = State.currentUser;
     if (!p) return;
@@ -545,8 +607,8 @@ const PatientPortal = {
     document.getElementById("prof-allergies").textContent = p.allergies || "None recorded";
     document.getElementById("prof-email").textContent = p.email;
 
-    // Populate active doctors in booking dropdown
-    await this.populateDoctorsDropdown();
+    // Load 2 Hospitals for Find Hospital & Book tab
+    await this.loadHospitals("");
 
     // Check existing consent PIN
     await this.checkActivePin();
@@ -556,25 +618,126 @@ const PatientPortal = {
     await this.renderAuditLedger();
   },
 
-  async populateDoctorsDropdown() {
-    const select = document.getElementById("booking-doctor-select");
-    if (!select) return;
+  async loadHospitals(searchQuery = "") {
+    const container = document.getElementById("hospital-cards-container");
+    if (!container) return;
 
-    let doctors = [];
+    let hospitals = [];
     if (typeof API !== "undefined" && API.isOnline) {
       try {
-        doctors = await API.getDoctors();
+        hospitals = await API.getHospitals(searchQuery);
       } catch (e) {
-        doctors = State.getUsers().filter(u => u.role === "DOCTOR" && u.status === "APPROVED");
+        hospitals = [];
       }
-    } else {
-      doctors = State.getUsers().filter(u => u.role === "DOCTOR" && u.status === "APPROVED");
     }
 
-    select.innerHTML = '<option value="">Select a Doctor</option>';
-    doctors.forEach(doc => {
-      select.innerHTML += `<option value="${doc.id}">Dr. ${doc.name} (${doc.specialization})</option>`;
-    });
+    if (!hospitals || hospitals.length === 0) {
+      const q = (searchQuery || "").toLowerCase().trim();
+      hospitals = INITIAL_HOSPITALS.filter(h =>
+        !q || h.name.toLowerCase().includes(q) || h.location.toLowerCase().includes(q)
+      );
+    }
+
+    this.hospitalsList = hospitals;
+
+    if (hospitals.length === 0) {
+      container.innerHTML = `<p class="text-muted" style="grid-column: 1 / -1; padding: 14px 0;">No matching hospital found. Try searching "MediCare", "Apollo", "Kochi", or "Trivandrum".</p>`;
+      return;
+    }
+
+    container.innerHTML = hospitals.map(h => {
+      const isSelected = this.selectedHospital && this.selectedHospital.hospitalId === h.hospitalId;
+      return `
+        <div class="hospital-card ${isSelected ? "selected" : ""}" onclick="PatientPortal.selectHospital(${h.hospitalId})">
+          <div class="hospital-card-title">🏥 ${h.name}</div>
+          <div class="hospital-card-loc">📍 ${h.location}</div>
+          <div class="hospital-card-desc">${h.description || "5 Specialty Departments"}</div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  async selectHospital(hospitalId) {
+    const hospital = this.hospitalsList.find(h => h.hospitalId === hospitalId)
+      || INITIAL_HOSPITALS.find(h => h.hospitalId === hospitalId);
+    if (!hospital) return;
+
+    this.selectedHospital = hospital;
+    this.selectedDepartment = null;
+
+    // Highlight selected hospital card
+    const searchVal = document.getElementById("hospital-search-input")?.value || "";
+    await this.loadHospitals(searchVal);
+
+    // Fetch approved doctors in this hospital
+    let docs = [];
+    if (typeof API !== "undefined" && API.isOnline) {
+      try {
+        docs = await API.getDoctors(hospital.hospitalId, "");
+      } catch (e) {
+        docs = [];
+      }
+    }
+    if (!docs || docs.length === 0) {
+      docs = State.getUsers().filter(
+        u => u.role === "DOCTOR" && u.status === "APPROVED" && parseInt(u.hospitalId || 1) === hospital.hospitalId
+      );
+    }
+    this.hospitalDoctors = docs;
+
+    // Show Step 2: 5 Departments in this hospital
+    document.getElementById("selected-hospital-name-label").textContent = hospital.name;
+    document.getElementById("department-selection-section").classList.remove("hidden");
+    document.getElementById("booking-form").classList.add("hidden");
+
+    this.renderDepartments();
+  },
+
+  renderDepartments() {
+    const container = document.getElementById("department-cards-container");
+    if (!container) return;
+
+    container.innerHTML = CLINICAL_DEPARTMENTS.map(dept => {
+      const count = this.hospitalDoctors.filter(
+        d => (d.department || "Physician").toLowerCase() === dept.name.toLowerCase()
+      ).length;
+      const isSelected = this.selectedDepartment === dept.name;
+
+      return `
+        <div class="department-card ${isSelected ? "selected" : ""}" onclick="PatientPortal.selectDepartment('${dept.name}')">
+          <div class="department-icon">${dept.icon}</div>
+          <div class="department-name">${dept.name}</div>
+          <div class="department-sub">${dept.subtitle}</div>
+          <div style="margin-top: 6px;">
+            <span class="badge ${count > 0 ? "badge-success" : "badge-warning"}">${count} Doctor${count === 1 ? "" : "s"}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  },
+
+  selectDepartment(deptName) {
+    this.selectedDepartment = deptName;
+    this.renderDepartments();
+
+    const matchingDocs = this.hospitalDoctors.filter(
+      d => (d.department || "Physician").toLowerCase() === deptName.toLowerCase()
+    );
+
+    const select = document.getElementById("booking-doctor-select");
+    const form = document.getElementById("booking-form");
+    document.getElementById("selected-dept-name-label").textContent =
+      `${deptName} (${this.selectedHospital ? this.selectedHospital.name : ""})`;
+
+    if (matchingDocs.length === 0) {
+      select.innerHTML = '<option value="">No approved doctors currently in this department</option>';
+    } else {
+      select.innerHTML = matchingDocs.map(doc =>
+        `<option value="${doc.id}">${formatDoctorName(doc.name)} — ${doc.specialization}</option>`
+      ).join("");
+    }
+
+    form.classList.remove("hidden");
   },
 
   async generateConsentPin() {
@@ -701,7 +864,9 @@ const PatientPortal = {
       patientId: p.id,
       patientName: p.name,
       doctorId: doctor.id,
-      doctorName: "Dr. " + doctor.name,
+      doctorName: formatDoctorName(doctor.name),
+      hospitalName: doctor.hospitalName || (this.selectedHospital ? this.selectedHospital.name : "MediCare City Hospital"),
+      department: doctor.department || this.selectedDepartment || "Physician",
       date,
       timeSlot,
       reason,
@@ -737,8 +902,8 @@ const PatientPortal = {
     listElem.innerHTML = appts.map(a => `
       <div class="record-item">
         <div>
-          <div class="record-item-title">${a.doctorName}</div>
-          <div class="record-item-sub">📅 ${a.date || a.appointmentDate} at ${a.timeSlot} — <em>${a.reason || "General Checkup"}</em></div>
+          <div class="record-item-title">${formatDoctorName(a.doctorName)} ${a.department ? `<span class="badge badge-primary">${a.department}</span>` : ""}</div>
+          <div class="record-item-sub">${a.hospitalName ? `🏥 ${a.hospitalName} • ` : ""}📅 ${a.date || a.appointmentDate} at ${a.timeSlot} — <em>${a.reason || "General Checkup"}</em></div>
         </div>
         <span class="badge badge-${a.status === 'APPROVED' ? 'success' : (a.status === 'DECLINED' ? 'danger' : 'warning')}">
           ${a.status}
@@ -791,12 +956,14 @@ const DoctorPortal = {
     const d = State.currentUser;
     if (!d) return;
 
-    document.getElementById("doctor-name-display").textContent = `Dr. ${d.name}`;
+    document.getElementById("doctor-name-display").textContent = formatDoctorName(d.name);
     document.getElementById("doctor-summary-display").textContent =
-      `${d.specialization} | License: ${d.licenseNo}`;
+      `${d.hospitalName || "MediCare City Hospital"} • ${d.department || "Physician"} (${d.specialization}) | License: ${d.licenseNo}`;
 
     // Doctor Profile Details Tab
-    document.getElementById("doc-prof-name").textContent = "Dr. " + d.name;
+    document.getElementById("doc-prof-name").textContent = formatDoctorName(d.name);
+    const hospEl = document.getElementById("doc-prof-hospital");
+    if (hospEl) hospEl.textContent = `${d.hospitalName || "MediCare City Hospital"} (${d.department || "Physician"})`;
     document.getElementById("doc-prof-spec").textContent = d.specialization;
     document.getElementById("doc-prof-license").textContent = d.licenseNo;
     document.getElementById("doc-prof-email").textContent = d.email;
@@ -1079,8 +1246,8 @@ const AdminPortal = {
     container.innerHTML = pending.map(doc => `
       <div class="record-item">
         <div>
-          <div class="record-item-title">Dr. ${doc.name}</div>
-          <div class="record-item-sub">Spec: <strong>${doc.specialization}</strong> | License: <strong>${doc.licenseNo}</strong> | Email: ${doc.email}</div>
+          <div class="record-item-title">${formatDoctorName(doc.name)} <span class="badge badge-primary">${doc.department || "Physician"}</span></div>
+          <div class="record-item-sub">🏥 ${doc.hospitalName || "MediCare City Hospital"} | Spec: <strong>${doc.specialization}</strong> | License: <strong>${doc.licenseNo}</strong> | Email: ${doc.email}</div>
         </div>
         <div style="display: flex; gap: 8px;">
           <button class="btn btn-sm btn-success" onclick="AdminPortal.approveDoctor(${doc.id})">Approve Doctor</button>
@@ -1156,8 +1323,8 @@ const AdminPortal = {
     container.innerHTML = doctors.map(d => `
       <div class="record-item">
         <div>
-          <div class="record-item-title">Dr. ${d.name} <span class="badge badge-success">Active</span></div>
-          <div class="record-item-sub">Specialization: ${d.specialization} | License: ${d.licenseNo} | Email: ${d.email}</div>
+          <div class="record-item-title">${formatDoctorName(d.name)} <span class="badge badge-success">Active</span> <span class="badge badge-primary">${d.department || "Physician"}</span></div>
+          <div class="record-item-sub">🏥 ${d.hospitalName || "MediCare City Hospital"} | Spec: ${d.specialization} | License: ${d.licenseNo} | Email: ${d.email}</div>
         </div>
       </div>
     `).join("");
@@ -1262,6 +1429,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         await Auth.registerPatient({ name, email, password, patientCardId: cardId, dob, bloodGroup: blood, allergies });
       } else {
+        const hospitalId = document.getElementById("reg-hospital")?.value || "1";
+        const department = document.getElementById("reg-department")?.value || "Physician";
         const spec = document.getElementById("reg-spec").value.trim();
         const license = document.getElementById("reg-license").value.trim();
 
@@ -1270,7 +1439,7 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
 
-        await Auth.registerDoctor({ name, email, password, specialization: spec, licenseNo: license });
+        await Auth.registerDoctor({ name, email, password, hospitalId, department, specialization: spec, licenseNo: license });
       }
     });
   }
@@ -1279,6 +1448,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const genPinBtn = document.getElementById("btn-generate-pin");
   if (genPinBtn) {
     genPinBtn.addEventListener("click", () => PatientPortal.generateConsentPin());
+  }
+
+  // Patient: Search Hospitals live
+  const hospitalSearch = document.getElementById("hospital-search-input");
+  if (hospitalSearch) {
+    hospitalSearch.addEventListener("input", e => {
+      PatientPortal.loadHospitals(e.target.value);
+    });
   }
 
   // Patient: Book Appointment Form
@@ -1292,7 +1469,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const reason = document.getElementById("booking-reason").value.trim();
 
       if (!docId || !date || !timeSlot || !reason) {
-        UI.showToast("Please complete all appointment fields.", "warning");
+        UI.showToast("Please select a hospital, department, doctor, and complete all fields.", "warning");
         return;
       }
 

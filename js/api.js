@@ -62,8 +62,22 @@ const API = {
     return result;
   },
 
-  async getDoctors() {
-    const res = await fetch(`${this.BASE_URL}/doctors`);
+  async getHospitals(query = "") {
+    let url = `${this.BASE_URL}/hospitals`;
+    if (query && query.trim()) {
+      url += `?q=${encodeURIComponent(query.trim())}`;
+    }
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Failed to fetch hospitals");
+    return await res.json();
+  },
+
+  async getDoctors(hospitalId = null, department = "") {
+    const params = new URLSearchParams();
+    if (hospitalId) params.set("hospitalId", hospitalId);
+    if (department) params.set("department", department);
+    const qs = params.toString();
+    const res = await fetch(`${this.BASE_URL}/doctors${qs ? "?" + qs : ""}`);
     if (!res.ok) throw new Error("Failed to fetch doctors");
     return await res.json();
   },

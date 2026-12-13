@@ -137,8 +137,27 @@
         <!-- Dynamic Doctor Form Fields -->
         <div id="doctor-fields" class="hidden">
           <div class="form-group">
+            <label class="form-label" for="reg-hospital">Affiliated Hospital *</label>
+            <select id="reg-hospital" class="form-control">
+              <option value="1">MediCare City Hospital (Kochi, Kerala)</option>
+              <option value="2">Apollo Metro Medical Center (Trivandrum, Kerala)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-department">Clinical Department *</label>
+            <select id="reg-department" class="form-control">
+              <option value="Physician">Physician</option>
+              <option value="Cardiac">Cardiac</option>
+              <option value="Gynecology">Gynecology</option>
+              <option value="Ortho">Ortho</option>
+              <option value="Nephrology">Nephrology</option>
+            </select>
+          </div>
+
+          <div class="form-group">
             <label class="form-label" for="reg-spec">Medical Specialization *</label>
-            <input type="text" id="reg-spec" class="form-control" placeholder="e.g., Cardiologist, General Physician">
+            <input type="text" id="reg-spec" class="form-control" placeholder="e.g., Senior Cardiologist, Orthopedic Surgeon">
           </div>
 
           <div class="form-group">
@@ -175,7 +194,7 @@
       <nav class="nav-tabs">
         <button class="tab-btn active" data-target="patient-tab-profile">📋 My Profile</button>
         <button class="tab-btn" data-target="patient-tab-consent">🔐 Consent PIN Generator</button>
-        <button class="tab-btn" data-target="patient-tab-booking">📅 Request Consultation</button>
+        <button class="tab-btn" data-target="patient-tab-booking">🏥 Find Hospital & Book</button>
         <button class="tab-btn" data-target="patient-tab-appointments">🩺 My Consultations</button>
         <button class="tab-btn" data-target="patient-tab-audit">🛡️ Security Audit Ledger</button>
       </nav>
@@ -235,12 +254,36 @@
         </div>
       </div>
 
-      <!-- Tab 3: Request Consultation -->
+      <!-- Tab 3: Find Hospital, Choose Department & Request Consultation -->
       <div id="patient-tab-booking" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 16px;">Request a New Consultation</h3>
-        <form id="booking-form" style="max-width: 520px;">
+        <h3 style="margin-bottom: 6px;">Find a Hospital &amp; Department</h3>
+        <p class="text-muted" style="margin-bottom: 14px;">
+          Search our partner hospitals, select one of the 5 clinical departments, and book your consultation.
+        </p>
+
+        <!-- Step 1: Search & Choose Hospital -->
+        <div class="booking-step-label">Step 1: Search &amp; Select Hospital</div>
+        <div class="form-group" style="max-width: 460px; margin-bottom: 12px;">
+          <input type="text" id="hospital-search-input" class="form-control" placeholder="🔍 Search hospital by name or city (e.g., MediCare, Apollo, Kochi)...">
+        </div>
+        <div id="hospital-cards-container" class="hospital-grid"></div>
+
+        <!-- Step 2: Select Department (5 Departments) -->
+        <div id="department-selection-section" class="hidden">
+          <div class="booking-step-label">
+            Step 2: Choose Department in <span id="selected-hospital-name-label" class="text-primary">Hospital</span>
+          </div>
+          <div id="department-cards-container" class="department-grid"></div>
+        </div>
+
+        <!-- Step 3: Doctor & Appointment Slot -->
+        <form id="booking-form" class="hidden" style="max-width: 540px; margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--border);">
+          <div class="booking-step-label" style="margin-top: 0;">
+            Step 3: Book <span id="selected-dept-name-label" class="text-success">Department</span> Consultation
+          </div>
+
           <div class="form-group">
-            <label class="form-label" for="booking-doctor-select">Select Consulting Doctor *</label>
+            <label class="form-label" for="booking-doctor-select">Available Specialist Doctor *</label>
             <select id="booking-doctor-select" class="form-control" required></select>
           </div>
 
@@ -344,6 +387,10 @@
             <div class="info-box-value" id="doc-prof-name">-</div>
           </div>
           <div class="info-box">
+            <div class="info-box-title">Hospital &amp; Department</div>
+            <div class="info-box-value text-primary" style="font-size: 1rem;" id="doc-prof-hospital">-</div>
+          </div>
+          <div class="info-box">
             <div class="info-box-title">Specialization</div>
             <div class="info-box-value text-primary" id="doc-prof-spec">-</div>
           </div>
@@ -351,7 +398,7 @@
             <div class="info-box-title">Medical License</div>
             <div class="info-box-value" id="doc-prof-license">-</div>
           </div>
-          <div class="info-box">
+          <div class="info-box" style="grid-column: 1 / -1;">
             <div class="info-box-title">Email</div>
             <div class="info-box-value" style="font-size: 1rem;" id="doc-prof-email">-</div>
           </div>
