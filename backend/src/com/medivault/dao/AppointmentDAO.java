@@ -13,7 +13,7 @@ public class AppointmentDAO {
         "SELECT a.appointment_id, a.patient_id, up.name AS patient_name, " +
         "COALESCE(p.patient_card_id, '') AS patient_card_id, " +
         "a.doctor_id, ud.name AS doctor_name, " +
-        "COALESCE(h.name, 'MediCare City Hospital') AS hospital_name, " +
+        "COALESCE(h.name, 'Meditrina Hospital') AS hospital_name, " +
         "COALESCE(d.department, 'Physician') AS department, " +
         "a.appointment_date, a.time_slot, a.reason, a.status " +
         "FROM appointments a " +

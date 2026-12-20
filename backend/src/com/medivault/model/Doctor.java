@@ -9,7 +9,7 @@ public class Doctor extends User {
 
     public Doctor(int userId, String name, String email, String password,
                   String specialization, String licenseNo) {
-        this(userId, name, email, password, 1, "MediCare City Hospital", "Physician", specialization, licenseNo);
+        this(userId, name, email, password, 1, "Meditrina Hospital", "Physician", specialization, licenseNo);
     }
 
     public Doctor(int userId, String name, String email, String password,

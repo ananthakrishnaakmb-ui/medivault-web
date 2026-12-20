@@ -29,14 +29,14 @@ const Icons = {
 const INITIAL_HOSPITALS = [
   {
     hospitalId: 1,
-    name: "MediCare City Hospital",
-    location: "Kochi, Kerala",
+    name: "Meditrina Hospital",
+    location: "Kollam, Kerala",
     description: "Multi-Specialty Tertiary Care - 5 Specialty Departments"
   },
   {
     hospitalId: 2,
-    name: "Apollo Metro Medical Center",
-    location: "Trivandrum, Kerala",
+    name: "N S Hospital",
+    location: "Kollam, Kerala",
     description: "Super-Specialty Institute - 24/7 Emergency & Outpatient Care"
   }
 ];
@@ -70,7 +70,7 @@ const INITIAL_USERS = [
     role: "DOCTOR",
     status: "APPROVED",
     hospitalId: 1,
-    hospitalName: "MediCare City Hospital",
+    hospitalName: "Meditrina Hospital",
     department: "Physician",
     specialization: "General Physician",
     licenseNo: "DOC-1024"
@@ -91,7 +91,7 @@ const INITIAL_USERS = [
     role: "DOCTOR",
     status: "PENDING",
     hospitalId: 2,
-    hospitalName: "Apollo Metro Medical Center",
+    hospitalName: "N S Hospital",
     department: "Cardiac",
     specialization: "Interventional Cardiologist",
     licenseNo: "DOC-9081"
@@ -108,15 +108,57 @@ const INITIAL_USERS = [
     bloodGroup: "O+",
     allergies: "None recorded"
   },
-  { id: 101, name: "Dr. Arjun Menon",      email: "arjun.cardiac@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Cardiac",    specialization: "Senior Cardiologist",          licenseNo: "DOC-2102" },
-  { id: 102, name: "Dr. Meera Iyer",       email: "meera.gyn@medivault.com",       password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Gynecology", specialization: "Obstetrician & Gynecologist",  licenseNo: "DOC-2103" },
-  { id: 103, name: "Dr. Vikram Rao",       email: "vikram.ortho@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Ortho",      specialization: "Orthopedic Surgeon",           licenseNo: "DOC-2104" },
-  { id: 104, name: "Dr. Kavitha Das",      email: "kavitha.nephro@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "MediCare City Hospital",       department: "Nephrology", specialization: "Consultant Nephrologist",      licenseNo: "DOC-2105" },
-  { id: 105, name: "Dr. Rohan Kurian",     email: "rohan.physician@medivault.com", password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center",  department: "Physician",  specialization: "Internal Medicine",            licenseNo: "DOC-3101" },
-  { id: 106, name: "Dr. Priya Varma",      email: "priya.cardiac@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center",  department: "Cardiac",    specialization: "Chief Cardiologist",           licenseNo: "DOC-3102" },
-  { id: 107, name: "Dr. Anitha Krishnan",  email: "anitha.gyn@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center",  department: "Gynecology", specialization: "Senior Gynecologist",          licenseNo: "DOC-3103" },
-  { id: 108, name: "Dr. Siddharth Pillai", email: "siddharth.ortho@medivault.com", password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center",  department: "Ortho",      specialization: "Joint & Spine Specialist",     licenseNo: "DOC-3104" },
-  { id: 109, name: "Dr. Deepa Menon",      email: "deepa.nephro@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "Apollo Metro Medical Center",  department: "Nephrology", specialization: "Renal Care Specialist",        licenseNo: "DOC-3105" }
+  // Hospital 1: Meditrina Hospital — 5 doctors per department
+  { id: 110, name: "Dr. Suresh Babu",          email: "suresh.physician@medivault.com", password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Physician",  specialization: "Internal Medicine Specialist",     licenseNo: "DOC-2111" },
+  { id: 111, name: "Dr. Lakshmi Menon",        email: "lakshmi.physician@medivault.com",password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Physician",  specialization: "Family Medicine Consultant",       licenseNo: "DOC-2112" },
+  { id: 112, name: "Dr. Manoj Varghese",       email: "manoj.physician@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Physician",  specialization: "Diabetology & General Medicine",   licenseNo: "DOC-2113" },
+  { id: 113, name: "Dr. Rekha Pillai",         email: "rekha.physician@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Physician",  specialization: "Senior General Physician",         licenseNo: "DOC-2114" },
+  { id: 101, name: "Dr. Arjun Menon",          email: "arjun.cardiac@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Cardiac",    specialization: "Senior Cardiologist",              licenseNo: "DOC-2102" },
+  { id: 114, name: "Dr. Harishankar K",        email: "hari.cardiac@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Cardiac",    specialization: "Interventional Cardiologist",      licenseNo: "DOC-2211" },
+  { id: 115, name: "Dr. Nandini Varma",        email: "nandini.cardiac@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Cardiac",    specialization: "Clinical Cardiologist",            licenseNo: "DOC-2212" },
+  { id: 116, name: "Dr. Rajeshwari Nair",      email: "rajeshwari.cardiac@medivault.com",password:"pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Cardiac",    specialization: "Pediatric Cardiologist",           licenseNo: "DOC-2213" },
+  { id: 117, name: "Dr. Vivek Nambiar",        email: "vivek.cardiac@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Cardiac",    specialization: "Electrophysiologist",              licenseNo: "DOC-2214" },
+  { id: 102, name: "Dr. Meera Iyer",           email: "meera.gyn@medivault.com",        password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Gynecology", specialization: "Obstetrician & Gynecologist",      licenseNo: "DOC-2103" },
+  { id: 118, name: "Dr. Divya S",              email: "divya.gyn@medivault.com",        password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Gynecology", specialization: "Maternal Fetal Specialist",        licenseNo: "DOC-2311" },
+  { id: 119, name: "Dr. Sandhya Mohan",        email: "sandhya.gyn@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Gynecology", specialization: "Laparoscopic Gynecologist",        licenseNo: "DOC-2312" },
+  { id: 120, name: "Dr. Geetha Warrier",       email: "geetha.gyn@medivault.com",       password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Gynecology", specialization: "Senior Obstetrician",              licenseNo: "DOC-2313" },
+  { id: 121, name: "Dr. Remya George",         email: "remya.gyn@medivault.com",        password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Gynecology", specialization: "Fertility & Gynecology Consultant",licenseNo: "DOC-2314" },
+  { id: 103, name: "Dr. Vikram Rao",           email: "vikram.ortho@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Ortho",      specialization: "Orthopedic Surgeon",               licenseNo: "DOC-2104" },
+  { id: 122, name: "Dr. Kiran Chandran",       email: "kiran.ortho@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Ortho",      specialization: "Joint Replacement Surgeon",        licenseNo: "DOC-2411" },
+  { id: 123, name: "Dr. Nikhil Thomas",        email: "nikhil.ortho@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Ortho",      specialization: "Sports Medicine & Arthroscopy",    licenseNo: "DOC-2412" },
+  { id: 124, name: "Dr. Pradeep Kumar",        email: "pradeep.ortho@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Ortho",      specialization: "Spine & Trauma Surgeon",           licenseNo: "DOC-2413" },
+  { id: 125, name: "Dr. Anoop Mathew",         email: "anoop.ortho@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Ortho",      specialization: "Pediatric Orthopedist",            licenseNo: "DOC-2414" },
+  { id: 104, name: "Dr. Kavitha Das",          email: "kavitha.nephro@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Nephrology", specialization: "Consultant Nephrologist",          licenseNo: "DOC-2105" },
+  { id: 126, name: "Dr. Biju Panicker",        email: "biju.nephro@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Nephrology", specialization: "Dialysis & Transplant Specialist", licenseNo: "DOC-2511" },
+  { id: 127, name: "Dr. Sreeja Radhakrishnan", email: "sreeja.nephro@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Nephrology", specialization: "Clinical Nephrologist",            licenseNo: "DOC-2512" },
+  { id: 128, name: "Dr. Vinod Sankar",         email: "vinod.nephro@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Nephrology", specialization: "Renal Hypertension Specialist",    licenseNo: "DOC-2513" },
+  { id: 129, name: "Dr. Ashwathy Raj",         email: "ashwathy.nephro@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 1, hospitalName: "Meditrina Hospital", department: "Nephrology", specialization: "Pediatric Nephrologist",           licenseNo: "DOC-2514" },
+  // Hospital 2: N S Hospital — 5 doctors per department
+  { id: 105, name: "Dr. Rohan Kurian",         email: "rohan.physician@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Physician",  specialization: "Internal Medicine",                licenseNo: "DOC-3101" },
+  { id: 130, name: "Dr. Mathew Joseph",        email: "mathew.physician@medivault.com", password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Physician",  specialization: "Senior General Physician",         licenseNo: "DOC-3111" },
+  { id: 131, name: "Dr. Bindu Gopalan",        email: "bindu.physician@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Physician",  specialization: "Consultant Physician",             licenseNo: "DOC-3112" },
+  { id: 132, name: "Dr. Fazil Rahman",         email: "fazil.physician@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Physician",  specialization: "Geriatric & General Medicine",     licenseNo: "DOC-3113" },
+  { id: 133, name: "Dr. Maya Krishnan",        email: "maya.physician@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Physician",  specialization: "Infectious Disease & Medicine",    licenseNo: "DOC-3114" },
+  { id: 106, name: "Dr. Priya Varma",          email: "priya.cardiac@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Cardiac",    specialization: "Chief Cardiologist",               licenseNo: "DOC-3102" },
+  { id: 134, name: "Dr. Sanjay Menon",         email: "sanjay.cardiac@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Cardiac",    specialization: "Interventional Cardiologist",      licenseNo: "DOC-3211" },
+  { id: 135, name: "Dr. Jacob Cherian",        email: "jacob.cardiac@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Cardiac",    specialization: "Heart Failure Specialist",         licenseNo: "DOC-3212" },
+  { id: 136, name: "Dr. Sneha Rajan",          email: "sneha.cardiac@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Cardiac",    specialization: "Non-Invasive Cardiologist",        licenseNo: "DOC-3213" },
+  { id: 137, name: "Dr. Aditya Unni",          email: "aditya.cardiac@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Cardiac",    specialization: "Cardiovascular Specialist",        licenseNo: "DOC-3214" },
+  { id: 107, name: "Dr. Anitha Krishnan",      email: "anitha.gyn@medivault.com",       password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Gynecology", specialization: "Senior Gynecologist",              licenseNo: "DOC-3103" },
+  { id: 138, name: "Dr. Shalini Namboodiri",   email: "shalini.gyn@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Gynecology", specialization: "Obstetrician & Gynecologist",      licenseNo: "DOC-3311" },
+  { id: 139, name: "Dr. Nisha Sebastian",      email: "nisha.gyn@medivault.com",        password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Gynecology", specialization: "High-Risk Pregnancy Specialist",   licenseNo: "DOC-3312" },
+  { id: 140, name: "Dr. Reshma Salim",         email: "reshma.gyn@medivault.com",       password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Gynecology", specialization: "Gynecologic Oncologist",           licenseNo: "DOC-3313" },
+  { id: 141, name: "Dr. Aparna Devi",          email: "aparna.gyn@medivault.com",       password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Gynecology", specialization: "Reproductive Medicine Specialist", licenseNo: "DOC-3314" },
+  { id: 108, name: "Dr. Siddharth Pillai",     email: "siddharth.ortho@medivault.com",  password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Ortho",      specialization: "Joint & Spine Specialist",         licenseNo: "DOC-3104" },
+  { id: 142, name: "Dr. Gokul Krishnan",       email: "gokul.ortho@medivault.com",      password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Ortho",      specialization: "Senior Orthopedic Surgeon",        licenseNo: "DOC-3411" },
+  { id: 143, name: "Dr. Tijo Abraham",         email: "tijo.ortho@medivault.com",       password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Ortho",      specialization: "Trauma & Fracture Specialist",     licenseNo: "DOC-3412" },
+  { id: 144, name: "Dr. Vishnu Prasad",        email: "vishnu.ortho@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Ortho",      specialization: "Sports & Knee Surgeon",            licenseNo: "DOC-3413" },
+  { id: 145, name: "Dr. Aparna Suresh",        email: "aparna.ortho@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Ortho",      specialization: "Spine & Rehab Specialist",         licenseNo: "DOC-3414" },
+  { id: 109, name: "Dr. Deepa Menon",          email: "deepa.nephro@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Nephrology", specialization: "Renal Care Specialist",            licenseNo: "DOC-3105" },
+  { id: 146, name: "Dr. Krishnanunni R",       email: "krishnanunni.nephro@medivault.com",password:"pass123",role:"DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Nephrology", specialization: "Senior Nephrologist",              licenseNo: "DOC-3511" },
+  { id: 147, name: "Dr. Fathima Beevi",        email: "fathima.nephro@medivault.com",   password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Nephrology", specialization: "Renal Transplant Physician",       licenseNo: "DOC-3512" },
+  { id: 148, name: "Dr. Rahul Dev",            email: "rahul.nephro@medivault.com",     password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Nephrology", specialization: "Dialysis Unit Head",               licenseNo: "DOC-3513" },
+  { id: 149, name: "Dr. Swapna Paul",          email: "swapna.nephro@medivault.com",    password: "pass123", role: "DOCTOR", status: "APPROVED", hospitalId: 2, hospitalName: "N S Hospital",       department: "Nephrology", specialization: "Consultant Nephrologist",          licenseNo: "DOC-3514" }
 ];
 
 const INITIAL_RECORDS = [
@@ -144,7 +186,7 @@ const INITIAL_APPOINTMENTS = [
     patientCardId: "PA123456",
     doctorId: 2,
     doctorName: "Dr. Nair",
-    hospitalName: "MediCare City Hospital",
+    hospitalName: "Meditrina Hospital",
     department: "Physician",
     date: "2026-12-28",
     timeSlot: "10:30 AM",
@@ -271,10 +313,11 @@ const State = {
       const existing = storedUsers.find(u => u.email.toLowerCase() === initU.email.toLowerCase());
       if (!existing) {
         storedUsers.push(initU);
-      } else if (initU.role === "DOCTOR" && !existing.hospitalId) {
-        existing.hospitalId = initU.hospitalId;
-        existing.hospitalName = initU.hospitalName;
-        existing.department = initU.department;
+      } else if (initU.role === "DOCTOR") {
+        existing.hospitalId = existing.hospitalId || initU.hospitalId;
+        const hMatch = INITIAL_HOSPITALS.find(h => h.hospitalId === parseInt(existing.hospitalId));
+        existing.hospitalName = hMatch ? hMatch.name : initU.hospitalName;
+        existing.department = existing.department || initU.department;
       }
     });
     localStorage.setItem("mv_users", JSON.stringify(storedUsers));
@@ -957,7 +1000,7 @@ const PatientPortal = {
     this.hospitalsList = hospitals;
 
     if (hospitals.length === 0) {
-      container.innerHTML = `<p class="text-muted" style="grid-column: 1 / -1; padding: 12px 0;">No matching hospital found. Try "MediCare", "Apollo", "Kochi", or "Trivandrum".</p>`;
+      container.innerHTML = `<p class="text-muted" style="grid-column: 1 / -1; padding: 12px 0;">No matching hospital found. Try "Meditrina", "N S Hospital", or "Kollam".</p>`;
       return;
     }
 
@@ -1195,7 +1238,7 @@ const PatientPortal = {
       patientCardId: p.patientCardId,
       doctorId: doctor.id,
       doctorName: formatDoctorName(doctor.name),
-      hospitalName: doctor.hospitalName || (this.selectedHospital ? this.selectedHospital.name : "MediCare City Hospital"),
+      hospitalName: doctor.hospitalName || (this.selectedHospital ? this.selectedHospital.name : "Meditrina Hospital"),
       department: doctor.department || this.selectedDepartment || "Physician",
       date,
       timeSlot,
@@ -1295,11 +1338,11 @@ const DoctorPortal = {
 
     document.getElementById("doctor-name-display").textContent = formatDoctorName(d.name);
     document.getElementById("doctor-summary-display").textContent =
-      `${d.hospitalName || "MediCare City Hospital"} • ${d.department || "Physician"}`;
+      `${d.hospitalName || "Meditrina Hospital"} • ${d.department || "Physician"}`;
 
     document.getElementById("doc-prof-name").textContent = formatDoctorName(d.name);
     const hospEl = document.getElementById("doc-prof-hospital");
-    if (hospEl) hospEl.textContent = `${d.hospitalName || "MediCare City Hospital"} (${d.department || "Physician"})`;
+    if (hospEl) hospEl.textContent = `${d.hospitalName || "Meditrina Hospital"} (${d.department || "Physician"})`;
     document.getElementById("doc-prof-spec").textContent = d.specialization || "-";
     document.getElementById("doc-prof-license").textContent = d.licenseNo || "-";
     document.getElementById("doc-prof-email").textContent = d.email;
@@ -1335,7 +1378,7 @@ const DoctorPortal = {
       <div class="summary-tile">
         <div class="summary-tile-head"><span>Assigned Department</span>${Icons.hospital()}</div>
         <div class="summary-tile-main">${d.department || "Physician"}</div>
-        <div class="summary-tile-sub">${d.hospitalName || "MediCare City Hospital"}</div>
+        <div class="summary-tile-sub">${d.hospitalName || "Meditrina Hospital"}</div>
       </div>
     `;
 
@@ -1725,7 +1768,7 @@ const AdminPortal = {
         <div class="record-item" style="cursor: default;">
           <div>
             <div class="record-item-title">${formatDoctorName(doc.name)} <span class="badge badge-primary">${doc.department || "Physician"}</span></div>
-            <div class="record-item-sub">${doc.hospitalName || "MediCare City Hospital"} | Spec: <strong>${doc.specialization}</strong> | License: <strong>${doc.licenseNo}</strong> | ${doc.email}</div>
+            <div class="record-item-sub">${doc.hospitalName || "Meditrina Hospital"} | Spec: <strong>${doc.specialization}</strong> | License: <strong>${doc.licenseNo}</strong> | ${doc.email}</div>
           </div>
           <div style="display: flex; gap: 8px;">
             <button class="btn btn-sm btn-success" onclick="AdminPortal.approveDoctor(${doc.id})">Approve</button>
@@ -1738,7 +1781,7 @@ const AdminPortal = {
       <div class="record-item" style="cursor: default;">
         <div>
           <div class="record-item-title">${formatDoctorName(d.name)} <span class="badge badge-success">Active</span> <span class="badge badge-primary">${d.department || "Physician"}</span></div>
-          <div class="record-item-sub">${d.hospitalName || "MediCare City Hospital"} | Spec: ${d.specialization} | License: ${d.licenseNo} | ${d.email}</div>
+          <div class="record-item-sub">${d.hospitalName || "Meditrina Hospital"} | Spec: ${d.specialization} | License: ${d.licenseNo} | ${d.email}</div>
         </div>
       </div>
     `).join("");

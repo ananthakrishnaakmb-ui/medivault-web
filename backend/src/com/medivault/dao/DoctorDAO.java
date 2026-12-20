@@ -12,7 +12,7 @@ public class DoctorDAO {
     private static final String BASE_SELECT =
         "SELECT u.user_id, u.name, u.email, u.password, " +
         "COALESCE(d.hospital_id, 1) AS hospital_id, " +
-        "COALESCE(h.name, 'MediCare City Hospital') AS hospital_name, " +
+        "COALESCE(h.name, 'Meditrina Hospital') AS hospital_name, " +
         "COALESCE(d.department, 'Physician') AS department, " +
         "d.specialization, d.license_no " +
         "FROM users u " +
@@ -93,7 +93,7 @@ public class DoctorDAO {
     public List<DoctorInfo> findAllForAdmin() throws SQLException {
         String sql = "SELECT u.user_id, u.name, u.email, u.status, " +
                      "COALESCE(d.hospital_id, 1) AS hospital_id, " +
-                     "COALESCE(h.name, 'MediCare City Hospital') AS hospital_name, " +
+                     "COALESCE(h.name, 'Meditrina Hospital') AS hospital_name, " +
                      "COALESCE(d.department, 'Physician') AS department, " +
                      "d.specialization, d.license_no " +
                      "FROM users u " +
