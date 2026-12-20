@@ -4,6 +4,7 @@ public class Appointment {
     private int id;
     private int patientId;
     private String patientName;
+    private String patientCardId;
     private int doctorId;
     private String doctorName;
     private String hospitalName;
@@ -16,15 +17,16 @@ public class Appointment {
     public Appointment(int id, int patientId, String patientName,
                        int doctorId, String doctorName, String date,
                        String timeSlot, String reason, String status) {
-        this(id, patientId, patientName, doctorId, doctorName, "", "", date, timeSlot, reason, status);
+        this(id, patientId, patientName, "", doctorId, doctorName, "", "", date, timeSlot, reason, status);
     }
 
-    public Appointment(int id, int patientId, String patientName,
+    public Appointment(int id, int patientId, String patientName, String patientCardId,
                        int doctorId, String doctorName, String hospitalName, String department,
                        String date, String timeSlot, String reason, String status) {
         this.id = id;
         this.patientId = patientId;
         this.patientName = patientName;
+        this.patientCardId = patientCardId;
         this.doctorId = doctorId;
         this.doctorName = doctorName;
         this.hospitalName = hospitalName;
@@ -38,6 +40,7 @@ public class Appointment {
     public int getId() { return id; }
     public int getPatientId() { return patientId; }
     public String getPatientName() { return patientName; }
+    public String getPatientCardId() { return patientCardId; }
     public int getDoctorId() { return doctorId; }
     public String getDoctorName() { return doctorName; }
     public String getHospitalName() { return hospitalName; }

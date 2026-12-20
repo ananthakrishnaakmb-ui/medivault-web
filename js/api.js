@@ -82,6 +82,12 @@ const API = {
     return await res.json();
   },
 
+  async getPatients() {
+    const res = await fetch(`${this.BASE_URL}/patients`);
+    if (!res.ok) throw new Error("Failed to fetch patients");
+    return await res.json();
+  },
+
   async getAdminDoctors() {
     const res = await fetch(`${this.BASE_URL}/admin/doctors`);
     if (!res.ok) throw new Error("Failed to fetch doctors list for admin");

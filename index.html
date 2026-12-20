@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MediVault — Secure Healthcare Record Portal</title>
   <meta name="description" content="Secure, consent-driven medical record vault with 15-minute temporary OTP decryption.">
   <link rel="stylesheet" href="css/styles.css">
@@ -30,19 +30,28 @@
         <p class="brand-subtitle">Secure Health Record Vault</p>
       </div>
 
-      <form id="login-form">
+      <div id="login-inline-alert" class="inline-alert hidden"></div>
+
+      <form id="login-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="login-email">Email Address</label>
-          <input type="email" id="login-email" class="form-control" placeholder="e.g., patient@medivault.com" required>
+          <input type="email" id="login-email" class="form-control" placeholder="e.g., patient@medivault.com" autocomplete="email">
+          <div class="field-error" id="err-login-email"></div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="login-password">Password</label>
-          <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" data-toggle-pw="login-password" aria-label="Show password">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-error" id="err-login-password"></div>
         </div>
 
         <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Login to Account</button>
-        <button type="button" class="btn btn-link" style="margin-top: 10px;" onclick="State.showView('register-view')">
+        <button type="button" class="btn btn-link" style="margin-top: 10px;" onclick="Router.go('#/register')">
           Don't have an account? Sign Up
         </button>
       </form>
@@ -52,13 +61,16 @@
         <div class="demo-title">Quick Demo Sign-In</div>
         <div class="demo-btns">
           <button type="button" class="btn-demo" data-email="patient@medivault.com" data-pass="pass123">
-            👤 Patient
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Patient
           </button>
           <button type="button" class="btn-demo" data-email="doctor@medivault.com" data-pass="pass123">
-            🩺 Doctor
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+            Doctor
           </button>
           <button type="button" class="btn-demo" data-email="admin@medivault.com" data-pass="pass123">
-            🛡️ Admin
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Admin
           </button>
         </div>
       </div>
@@ -68,16 +80,18 @@
     <!-- ====================================================================
          VIEW 2: User Registration Screen
          ==================================================================== -->
-    <section id="register-view" class="view-section auth-card hidden" style="max-width: 500px;">
+    <section id="register-view" class="view-section auth-card hidden" style="max-width: 520px;">
       <div class="brand-header">
         <h1 class="brand-title">Create MediVault Account</h1>
         <p class="brand-subtitle">Enter your medical or professional credentials</p>
       </div>
 
-      <form id="registration-form">
+      <div id="register-inline-alert" class="inline-alert hidden"></div>
+
+      <form id="registration-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="reg-role">Account Role Type *</label>
-          <select id="reg-role" class="form-control" required>
+          <select id="reg-role" class="form-control">
             <option value="PATIENT" selected>Patient</option>
             <option value="DOCTOR">Doctor (Requires Admin Approval)</option>
           </select>
@@ -85,17 +99,25 @@
 
         <div class="form-group">
           <label class="form-label" for="reg-name">Full Name *</label>
-          <input type="text" id="reg-name" class="form-control" placeholder="Enter your full name" required>
+          <input type="text" id="reg-name" class="form-control" placeholder="Enter your full name">
+          <div class="field-error" id="err-reg-name"></div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="reg-email">Email Address *</label>
-          <input type="email" id="reg-email" class="form-control" placeholder="Enter email address" required>
+          <input type="email" id="reg-email" class="form-control" placeholder="Enter email address">
+          <div class="field-error" id="err-reg-email"></div>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="reg-password">Password *</label>
-          <input type="password" id="reg-password" class="form-control" placeholder="Create password" required>
+          <div class="password-wrapper">
+            <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters">
+            <button type="button" class="password-toggle-btn" data-toggle-pw="reg-password" aria-label="Show password">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-error" id="err-reg-password"></div>
         </div>
 
         <!-- Dynamic Patient Form Fields -->
@@ -105,27 +127,30 @@
               Patient ID (e.g. PA123456) *
               <span class="text-muted" style="font-weight: normal; font-size: 0.74rem;">2 letters + 6 digits</span>
             </label>
-            <input type="text" id="reg-card-id" class="form-control" placeholder="e.g., PA123456" maxlength="8">
-            <div class="field-hint">Must be exactly 8 characters (first 2 letters, next 6 digits).</div>
+            <input type="text" id="reg-card-id" class="form-control" placeholder="e.g., PA123456" maxlength="8" style="text-transform: uppercase;">
+            <div class="field-error" id="err-reg-card-id"></div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="reg-dob">Date of Birth *</label>
-            <input type="date" id="reg-dob" class="form-control">
-          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-dob">Date of Birth *</label>
+              <input type="date" id="reg-dob" class="form-control">
+              <div class="field-error" id="err-reg-dob"></div>
+            </div>
 
-          <div class="form-group">
-            <label class="form-label" for="reg-blood">Blood Group *</label>
-            <select id="reg-blood" class="form-control">
-              <option value="A+">A+</option>
-              <option value="A-">A-</option>
-              <option value="B+">B+</option>
-              <option value="B-">B-</option>
-              <option value="AB+">AB+</option>
-              <option value="AB-">AB-</option>
-              <option value="O+" selected>O+</option>
-              <option value="O-">O-</option>
-            </select>
+            <div class="form-group">
+              <label class="form-label" for="reg-blood">Blood Group *</label>
+              <select id="reg-blood" class="form-control">
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+" selected>O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
@@ -144,30 +169,34 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="reg-department">Clinical Department *</label>
-            <select id="reg-department" class="form-control">
-              <option value="Physician">Physician</option>
-              <option value="Cardiac">Cardiac</option>
-              <option value="Gynecology">Gynecology</option>
-              <option value="Ortho">Ortho</option>
-              <option value="Nephrology">Nephrology</option>
-            </select>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-department">Clinical Department *</label>
+              <select id="reg-department" class="form-control">
+                <option value="Physician">Physician</option>
+                <option value="Cardiac">Cardiac</option>
+                <option value="Gynecology">Gynecology</option>
+                <option value="Ortho">Ortho</option>
+                <option value="Nephrology">Nephrology</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-license">License Number *</label>
+              <input type="text" id="reg-license" class="form-control" placeholder="e.g., DOC-98765">
+              <div class="field-error" id="err-reg-license"></div>
+            </div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="reg-spec">Medical Specialization *</label>
             <input type="text" id="reg-spec" class="form-control" placeholder="e.g., Senior Cardiologist, Orthopedic Surgeon">
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="reg-license">Medical License Number *</label>
-            <input type="text" id="reg-license" class="form-control" placeholder="e.g., DOC-98765">
+            <div class="field-error" id="err-reg-spec"></div>
           </div>
         </div>
 
         <button type="submit" class="btn btn-success" style="margin-top: 12px;">Register New Account</button>
-        <button type="button" class="btn btn-link" style="margin-top: 8px;" onclick="State.showView('login-view')">
+        <button type="button" class="btn btn-link" style="margin-top: 8px;" onclick="Router.go('#/login')">
           Already have an account? Log In
         </button>
       </form>
@@ -175,281 +204,451 @@
 
 
     <!-- ====================================================================
-         VIEW 3: Patient Dashboard Portal
+         VIEW 3: Patient Portal (App Shell with Left Sidebar + 5 Clear Sections)
          ==================================================================== -->
-    <section id="patient-view" class="view-section dashboard-card hidden">
-      <div class="portal-header patient-theme">
-        <div class="portal-header-info">
-          <h2>👤 <span id="patient-name-display">Patient</span></h2>
-          <p id="patient-summary-display">Patient Summary</p>
+    <section id="patient-view" class="view-section app-shell hidden">
+      <aside class="app-sidebar patient-sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/logo.jpg" alt="MediVault" class="sidebar-logo" onerror="this.style.display='none'">
+          <div>
+            <div class="sidebar-brand-name">MediVault</div>
+            <div class="sidebar-brand-role">Patient Portal</div>
+          </div>
         </div>
-        <div class="header-actions">
-          <button class="btn btn-sm btn-outline" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.4);" onclick="State.logout()">
+
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-name" id="patient-name-display">Patient</div>
+          <div class="sidebar-user-meta" id="patient-summary-display">ID: -</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Patient navigation">
+          <button class="tab-btn active" data-route="#/patient/home" data-target="patient-tab-home">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="tab-btn" data-route="#/patient/records" data-target="patient-tab-records">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Records</span>
+          </button>
+          <button class="tab-btn" data-route="#/patient/appointments" data-target="patient-tab-appointments">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Appointments</span>
+          </button>
+          <button class="tab-btn" data-route="#/patient/sharing" data-target="patient-tab-sharing">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Sharing &amp; Security</span>
+          </button>
+          <button class="tab-btn" data-route="#/patient/profile" data-target="patient-tab-profile">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn btn-sm btn-outline sidebar-logout-btn" onclick="State.logout()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             Log Out
           </button>
         </div>
-      </div>
+      </aside>
 
-      <!-- Navigation Tabs -->
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-target="patient-tab-profile">📋 My Profile</button>
-        <button class="tab-btn" data-target="patient-tab-consent">🔐 Consent PIN Generator</button>
-        <button class="tab-btn" data-target="patient-tab-booking">🏥 Find Hospital & Book</button>
-        <button class="tab-btn" data-target="patient-tab-appointments">🩺 My Consultations</button>
-        <button class="tab-btn" data-target="patient-tab-audit">🛡️ Security Audit Ledger</button>
-      </nav>
+      <main class="app-main">
+        <!-- Tab 1: Patient Home -->
+        <div id="patient-tab-home" class="tab-pane tab-content">
+          <div class="page-header">
+            <div>
+              <h2>Welcome back, <span id="home-patient-first-name">Patient</span></h2>
+              <p class="text-muted">Here is your health summary at a glance.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-sm btn-primary" onclick="Router.go('#/patient/appointments')">Book Consultation</button>
+            </div>
+          </div>
 
-      <!-- Tab 1: Profile -->
-      <div id="patient-tab-profile" class="tab-pane tab-content">
-        <h3 style="margin-bottom: 16px;">Personal Medical Profile</h3>
-        <div class="card-grid">
-          <div class="info-box">
-            <div class="info-box-title">Patient ID</div>
-            <div class="info-box-value text-primary" id="prof-id">-</div>
-          </div>
-          <div class="info-box">
-            <div class="info-box-title">Blood Group</div>
-            <div class="info-box-value text-danger" id="prof-blood">-</div>
-          </div>
-          <div class="info-box">
-            <div class="info-box-title">Date of Birth</div>
-            <div class="info-box-value" id="prof-dob">-</div>
-          </div>
-          <div class="info-box">
-            <div class="info-box-title">Known Allergies</div>
-            <div class="info-box-value" id="prof-allergies">-</div>
-          </div>
-          <div class="info-box" style="grid-column: 1 / -1;">
-            <div class="info-box-title">Account Email</div>
-            <div class="info-box-value" style="font-size: 1rem;" id="prof-email">-</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 2: Consent PIN Generator -->
-      <div id="patient-tab-consent" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 8px;">Doctor Consent Verification PIN</h3>
-        <p class="text-muted" style="margin-bottom: 16px;">
-          To protect your privacy, doctors <strong>cannot</strong> read your medical history without your permission.
-          Generate a temporary 6-digit PIN and share it with your consulting physician. The PIN automatically expires after <strong>15 minutes</strong>.
-        </p>
-
-        <div id="active-pin-box" class="pin-display-card hidden">
-          <div style="font-size: 0.85rem; font-weight: 700; color: #166534; text-transform: uppercase;">
-            Active Consent PIN
-          </div>
-          <div class="pin-code" id="display-pin-code">------</div>
-          <div class="pin-timer" id="pin-countdown-timer">15:00</div>
-          <div style="margin-top: 14px;">
-            <button class="btn btn-sm btn-outline" onclick="PatientPortal.generateConsentPin()">
-              🔄 Re-generate PIN
-            </button>
+          <div class="home-summary-grid" id="patient-home-grid">
+            <!-- Populated dynamically by PatientPortal.renderHome() -->
           </div>
         </div>
 
-        <div id="no-pin-box">
-          <button class="btn btn-success" id="btn-generate-pin" style="max-width: 340px;">
-            🔑 Generate 15-Minute Consent PIN
-          </button>
-        </div>
-      </div>
-
-      <!-- Tab 3: Find Hospital, Choose Department & Request Consultation -->
-      <div id="patient-tab-booking" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 6px;">Find a Hospital &amp; Department</h3>
-        <p class="text-muted" style="margin-bottom: 14px;">
-          Search our partner hospitals, select one of the 5 clinical departments, and book your consultation.
-        </p>
-
-        <!-- Step 1: Search & Choose Hospital -->
-        <div class="booking-step-label">Step 1: Search &amp; Select Hospital</div>
-        <div class="form-group" style="max-width: 460px; margin-bottom: 12px;">
-          <input type="text" id="hospital-search-input" class="form-control" placeholder="🔍 Search hospital by name or city (e.g., MediCare, Apollo, Kochi)...">
-        </div>
-        <div id="hospital-cards-container" class="hospital-grid"></div>
-
-        <!-- Step 2: Select Department (5 Departments) -->
-        <div id="department-selection-section" class="hidden">
-          <div class="booking-step-label">
-            Step 2: Choose Department in <span id="selected-hospital-name-label" class="text-primary">Hospital</span>
+        <!-- Tab 2: My Medical Records (Diagnoses & Prescriptions) -->
+        <div id="patient-tab-records" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>My Diagnoses &amp; Prescriptions</h2>
+              <p class="text-muted">Complete timeline of your clinical visits, doctor notes, and prescribed medicines.</p>
+            </div>
           </div>
-          <div id="department-cards-container" class="department-grid"></div>
+          <div id="patient-records-list" class="record-list"></div>
         </div>
 
-        <!-- Step 3: Doctor & Appointment Slot -->
-        <form id="booking-form" class="hidden" style="max-width: 540px; margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--border);">
-          <div class="booking-step-label" style="margin-top: 0;">
-            Step 3: Book <span id="selected-dept-name-label" class="text-success">Department</span> Consultation
+        <!-- Tab 3: Appointments (Find Hospital & Book + Scheduled Consultations) -->
+        <div id="patient-tab-appointments" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Appointments &amp; Hospital Booking</h2>
+              <p class="text-muted">Search partner hospitals, pick a department, and manage your scheduled visits.</p>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="booking-doctor-select">Available Specialist Doctor *</label>
-            <select id="booking-doctor-select" class="form-control" required></select>
+          <div class="section-card">
+            <h3 style="margin-bottom: 10px;">Your Scheduled Consultations</h3>
+            <div id="patient-appointments-list" class="record-list"></div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="booking-date">Preferred Date *</label>
-            <input type="date" id="booking-date" class="form-control" required>
+          <div class="section-card" style="margin-top: 22px;">
+            <h3 style="margin-bottom: 4px;">Find a Hospital &amp; Book New Consultation</h3>
+            <p class="text-muted" style="font-size: 0.86rem; margin-bottom: 12px;">
+              Select one of our 2 partner hospitals, choose from its 5 clinical departments, and request a time slot.
+            </p>
+
+            <div class="booking-step-label">Step 1: Search &amp; Select Hospital</div>
+            <div class="form-group" style="max-width: 460px; margin-bottom: 12px;">
+              <input type="text" id="hospital-search-input" class="form-control" placeholder="Search hospital by name or city (e.g., MediCare, Apollo, Kochi)...">
+            </div>
+            <div id="hospital-cards-container" class="hospital-grid"></div>
+
+            <div id="department-selection-section" class="hidden">
+              <div class="booking-step-label">
+                Step 2: Choose Department in <span id="selected-hospital-name-label" class="text-primary">Hospital</span>
+              </div>
+              <div id="department-cards-container" class="department-grid"></div>
+            </div>
+
+            <form id="booking-form" class="hidden" novalidate style="max-width: 560px; margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--border);">
+              <div class="booking-step-label" style="margin-top: 0;">
+                Step 3: Book <span id="selected-dept-name-label" class="text-success">Department</span> Consultation
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-doctor-select">Available Specialist Doctor *</label>
+                <select id="booking-doctor-select" class="form-control"></select>
+                <div class="field-error" id="err-booking-doctor"></div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="booking-date">Preferred Date *</label>
+                  <input type="date" id="booking-date" class="form-control">
+                  <div class="field-error" id="err-booking-date"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="booking-time">Time Slot *</label>
+                  <select id="booking-time" class="form-control">
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:30 AM" selected>10:30 AM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:30 PM">03:30 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="booking-reason">Reason for Visit *</label>
+                <textarea id="booking-reason" class="form-control" placeholder="Describe symptoms or reasons for visit..."></textarea>
+                <div class="field-error" id="err-booking-reason"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit Consultation Request</button>
+            </form>
           </div>
-
-          <div class="form-group">
-            <label class="form-label" for="booking-time">Time Slot *</label>
-            <select id="booking-time" class="form-control" required>
-              <option value="09:00 AM">09:00 AM</option>
-              <option value="10:30 AM" selected>10:30 AM</option>
-              <option value="02:00 PM">02:00 PM</option>
-              <option value="03:30 PM">03:30 PM</option>
-              <option value="05:00 PM">05:00 PM</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="booking-reason">Reason for Visit *</label>
-            <textarea id="booking-reason" class="form-control" placeholder="Describe symptoms or reasons for visit..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary">Submit Consultation Request</button>
-        </form>
-      </div>
-
-      <!-- Tab 4: My Consultations -->
-      <div id="patient-tab-appointments" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 16px;">Scheduled Consultations</h3>
-        <div id="patient-appointments-list" class="record-list"></div>
-      </div>
-
-      <!-- Tab 5: Security Audit Ledger -->
-      <div id="patient-tab-audit" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 8px;">Security & Access Audit Ledger</h3>
-        <p class="text-muted" style="margin-bottom: 16px;">
-          Immutable ledger tracking all access events to your health records.
-        </p>
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Physician / Practitioner</th>
-                <th>Action Attempted</th>
-                <th>Result</th>
-                <th>Timestamp</th>
-              </tr>
-            </thead>
-            <tbody id="patient-audit-table-body"></tbody>
-          </table>
         </div>
-      </div>
+
+        <!-- Tab 4: Sharing & Security (15-Min Code + Audit Ledger) -->
+        <div id="patient-tab-sharing" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Sharing &amp; Security</h2>
+              <p class="text-muted">Control who can read your medical history and audit every access attempt.</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <h3 style="margin-bottom: 6px;">Temporary 15-Minute Share Code</h3>
+            <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 16px;">
+              Doctors <strong>cannot</strong> read your records without your temporary 6-digit PIN. Share it during a consultation; it expires automatically after <strong>15 minutes</strong>.
+            </p>
+
+            <div id="active-pin-box" class="pin-display-card hidden">
+              <div style="font-size: 0.82rem; font-weight: 700; color: #166534; text-transform: uppercase;">
+                Active Consent PIN
+              </div>
+              <div class="pin-code" id="display-pin-code">------</div>
+              <div class="pin-timer" id="pin-countdown-timer">15:00</div>
+              <div style="margin-top: 14px;">
+                <button class="btn btn-sm btn-outline" onclick="PatientPortal.generateConsentPin()">
+                  Re-generate Code
+                </button>
+              </div>
+            </div>
+
+            <div id="no-pin-box">
+              <button class="btn btn-success" id="btn-generate-pin" style="max-width: 320px;">
+                Generate 15-Minute Share Code
+              </button>
+            </div>
+          </div>
+
+          <div class="section-card" style="margin-top: 22px;">
+            <h3 style="margin-bottom: 6px;">Who Accessed My Records (Audit Ledger)</h3>
+            <p class="text-muted" style="font-size: 0.86rem; margin-bottom: 14px;">
+              Every successful view, added record, or denied PIN attempt is permanently recorded below.
+            </p>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Physician / Practitioner</th>
+                    <th>Action Attempted</th>
+                    <th>Result</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="patient-audit-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Profile -->
+        <div id="patient-tab-profile" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Personal Medical Profile</h2>
+              <p class="text-muted">Your registered identity, blood group, and allergy alerts.</p>
+            </div>
+          </div>
+          <div class="card-grid">
+            <div class="info-box">
+              <div class="info-box-title">Patient Card ID</div>
+              <div class="info-box-value text-primary" id="prof-id">-</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-title">Blood Group</div>
+              <div class="info-box-value text-danger" id="prof-blood">-</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-title">Date of Birth</div>
+              <div class="info-box-value" id="prof-dob">-</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-title">Known Allergies</div>
+              <div class="info-box-value" id="prof-allergies">-</div>
+            </div>
+            <div class="info-box" style="grid-column: 1 / -1;">
+              <div class="info-box-title">Account Email</div>
+              <div class="info-box-value" style="font-size: 1rem;" id="prof-email">-</div>
+            </div>
+          </div>
+        </div>
+      </main>
     </section>
 
 
     <!-- ====================================================================
-         VIEW 4: Doctor Dashboard Portal
+         VIEW 4: Doctor Portal (App Shell with Left Sidebar, Appointment-First Flow)
          ==================================================================== -->
-    <section id="doctor-view" class="view-section dashboard-card hidden">
-      <div class="portal-header doctor-theme">
-        <div class="portal-header-info">
-          <h2>🩺 <span id="doctor-name-display">Doctor</span></h2>
-          <p id="doctor-summary-display">Doctor Summary</p>
+    <section id="doctor-view" class="view-section app-shell hidden">
+      <aside class="app-sidebar doctor-sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/logo.jpg" alt="MediVault" class="sidebar-logo" onerror="this.style.display='none'">
+          <div>
+            <div class="sidebar-brand-name">MediVault</div>
+            <div class="sidebar-brand-role">Doctor Portal</div>
+          </div>
         </div>
-        <div class="header-actions">
-          <button class="btn btn-sm btn-outline" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.4);" onclick="State.logout()">
+
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-name" id="doctor-name-display">Doctor</div>
+          <div class="sidebar-user-meta" id="doctor-summary-display">Summary</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Doctor navigation">
+          <button class="tab-btn active" data-route="#/doctor/home" data-target="doctor-tab-home">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="tab-btn" data-route="#/doctor/appointments" data-target="doctor-tab-appointments">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Appointments</span>
+          </button>
+          <button class="tab-btn" data-route="#/doctor/patients" data-target="doctor-tab-catalog">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Walk-in Lookup</span>
+          </button>
+          <button class="tab-btn" data-route="#/doctor/profile" data-target="doctor-tab-profile">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn btn-sm btn-outline sidebar-logout-btn" onclick="State.logout()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             Log Out
           </button>
         </div>
-      </div>
+      </aside>
 
-      <!-- Navigation Tabs -->
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-target="doctor-tab-catalog">👥 Patient Index Catalog</button>
-        <button class="tab-btn" data-target="doctor-tab-schedule">📅 Upcoming Consultations</button>
-        <button class="tab-btn" data-target="doctor-tab-profile">👨‍⚕️ Physician Profile</button>
-      </nav>
-
-      <!-- Tab 1: Patient Index Catalog -->
-      <div id="doctor-tab-catalog" class="tab-pane tab-content">
-        <div style="display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
-          <input type="text" id="doctor-patient-search" class="form-control" placeholder="🔍 Search patient by name or ID (e.g. PA123456)..." style="max-width: 420px;">
-        </div>
-        <div id="doctor-patients-catalog" class="record-list"></div>
-      </div>
-
-      <!-- Tab 2: Upcoming Consultations -->
-      <div id="doctor-tab-schedule" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 16px;">Scheduled Consultations Calendar</h3>
-        <div id="doctor-schedule-list" class="record-list"></div>
-      </div>
-
-      <!-- Tab 3: Doctor Profile -->
-      <div id="doctor-tab-profile" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 16px;">Physician Credentials</h3>
-        <div class="card-grid">
-          <div class="info-box">
-            <div class="info-box-title">Doctor Name</div>
-            <div class="info-box-value" id="doc-prof-name">-</div>
+      <main class="app-main">
+        <!-- Tab 1: Doctor Home (Start Consultation directly from Upcoming Appointments) -->
+        <div id="doctor-tab-home" class="tab-pane tab-content">
+          <div class="page-header">
+            <div>
+              <h2>Clinical Overview</h2>
+              <p class="text-muted">Start a consultation directly from your scheduled appointments.</p>
+            </div>
           </div>
-          <div class="info-box">
-            <div class="info-box-title">Hospital &amp; Department</div>
-            <div class="info-box-value text-primary" style="font-size: 1rem;" id="doc-prof-hospital">-</div>
-          </div>
-          <div class="info-box">
-            <div class="info-box-title">Specialization</div>
-            <div class="info-box-value text-primary" id="doc-prof-spec">-</div>
-          </div>
-          <div class="info-box">
-            <div class="info-box-title">Medical License</div>
-            <div class="info-box-value" id="doc-prof-license">-</div>
-          </div>
-          <div class="info-box" style="grid-column: 1 / -1;">
-            <div class="info-box-title">Email</div>
-            <div class="info-box-value" style="font-size: 1rem;" id="doc-prof-email">-</div>
+          <div class="home-summary-grid" id="doctor-home-grid"></div>
+          <div class="section-card" style="margin-top: 20px;">
+            <h3 style="margin-bottom: 12px;">Today's &amp; Upcoming Consultations</h3>
+            <div id="doctor-home-appointments" class="record-list"></div>
           </div>
         </div>
-      </div>
+
+        <!-- Tab 2: Appointments -->
+        <div id="doctor-tab-appointments" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Consultation Schedule</h2>
+              <p class="text-muted">Approve requests or click Start Consultation to enter the patient's share code.</p>
+            </div>
+          </div>
+          <div id="doctor-schedule-list" class="record-list"></div>
+        </div>
+
+        <!-- Tab 3: Walk-in Patient Lookup -->
+        <div id="doctor-tab-catalog" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Walk-in Patient Lookup</h2>
+              <p class="text-muted">Search registered patients by name or 8-character Card ID.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
+            <input type="text" id="doctor-patient-search" class="form-control" placeholder="Search patient by name or ID (e.g. PA123456)..." style="max-width: 420px;">
+          </div>
+          <div id="doctor-patients-catalog" class="record-list"></div>
+        </div>
+
+        <!-- Tab 4: Doctor Profile -->
+        <div id="doctor-tab-profile" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Physician Credentials</h2>
+              <p class="text-muted">Your verified hospital assignment and license details.</p>
+            </div>
+          </div>
+          <div class="card-grid">
+            <div class="info-box">
+              <div class="info-box-title">Doctor Name</div>
+              <div class="info-box-value" id="doc-prof-name">-</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-title">Hospital &amp; Department</div>
+              <div class="info-box-value text-primary" style="font-size: 1rem;" id="doc-prof-hospital">-</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-title">Specialization</div>
+              <div class="info-box-value text-primary" id="doc-prof-spec">-</div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-title">Medical License</div>
+              <div class="info-box-value" id="doc-prof-license">-</div>
+            </div>
+            <div class="info-box" style="grid-column: 1 / -1;">
+              <div class="info-box-title">Email</div>
+              <div class="info-box-value" style="font-size: 1rem;" id="doc-prof-email">-</div>
+            </div>
+          </div>
+        </div>
+      </main>
     </section>
 
 
     <!-- ====================================================================
-         VIEW 5: Admin Dashboard Portal
+         VIEW 5: Admin Portal (App Shell with Left Sidebar)
          ==================================================================== -->
-    <section id="admin-view" class="view-section dashboard-card hidden">
-      <div class="portal-header admin-theme">
-        <div class="portal-header-info">
-          <h2>🛡️ System Admin Console</h2>
-          <p>Supervise user accounts and registrations (Patient clinical records restricted)</p>
+    <section id="admin-view" class="view-section app-shell hidden">
+      <aside class="app-sidebar admin-sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/logo.jpg" alt="MediVault" class="sidebar-logo" onerror="this.style.display='none'">
+          <div>
+            <div class="sidebar-brand-name">MediVault</div>
+            <div class="sidebar-brand-role">Admin Console</div>
+          </div>
         </div>
-        <div class="header-actions">
-          <button class="btn btn-sm btn-outline" style="background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.4);" onclick="State.logout()">
+
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-name">System Admin</div>
+          <div class="sidebar-user-meta">Governance &amp; Approvals</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+          <button class="tab-btn active" data-route="#/admin/home" data-target="admin-tab-home">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="tab-btn" data-route="#/admin/doctors" data-target="admin-tab-doctors">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+            <span>Doctors &amp; Approvals</span>
+          </button>
+          <button class="tab-btn" data-route="#/admin/patients" data-target="admin-tab-patients">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Patients</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn btn-sm btn-outline sidebar-logout-btn" onclick="State.logout()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             Log Out
           </button>
         </div>
-      </div>
+      </aside>
 
-      <!-- Navigation Tabs -->
-      <nav class="nav-tabs">
-        <button class="tab-btn active" data-target="admin-tab-approvals">⏳ Pending Doctor Approvals</button>
-        <button class="tab-btn" data-target="admin-tab-doctors">🩺 Active Doctors</button>
-        <button class="tab-btn" data-target="admin-tab-patients">👥 Registered Patients</button>
-      </nav>
+      <main class="app-main">
+        <!-- Tab 1: Admin Home -->
+        <div id="admin-tab-home" class="tab-pane tab-content">
+          <div class="page-header">
+            <div>
+              <h2>System Governance Overview</h2>
+              <p class="text-muted">Monitor user registrations and doctor credential approvals (patient clinical records stay private).</p>
+            </div>
+          </div>
+          <div class="home-summary-grid" id="admin-home-grid"></div>
+        </div>
 
-      <!-- Tab 1: Pending Doctor Approvals -->
-      <div id="admin-tab-approvals" class="tab-pane tab-content">
-        <h3 style="margin-bottom: 12px;">Doctor Registration Requests</h3>
-        <p class="text-muted" style="margin-bottom: 16px;">
-          Verify credentials and approve doctor accounts to grant system access.
-        </p>
-        <div id="admin-pending-doctors" class="record-list"></div>
-      </div>
+        <!-- Tab 2: Doctors & Approvals -->
+        <div id="admin-tab-doctors" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Doctors &amp; Credential Approvals</h2>
+              <p class="text-muted">Verify license numbers before granting doctors access to MediVault.</p>
+            </div>
+          </div>
+          <div class="section-card">
+            <h3 style="margin-bottom: 12px;">Pending Registration Requests</h3>
+            <div id="admin-pending-doctors" class="record-list"></div>
+          </div>
+          <div class="section-card" style="margin-top: 20px;">
+            <h3 style="margin-bottom: 12px;">Active Medical Staff Directory</h3>
+            <div id="admin-active-doctors" class="record-list"></div>
+          </div>
+        </div>
 
-      <!-- Tab 2: Active Doctors -->
-      <div id="admin-tab-doctors" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 16px;">Active Medical Staff Directory</h3>
-        <div id="admin-active-doctors" class="record-list"></div>
-      </div>
-
-      <!-- Tab 3: Registered Patients -->
-      <div id="admin-tab-patients" class="tab-pane tab-content hidden">
-        <h3 style="margin-bottom: 16px;">Registered Patients Directory</h3>
-        <div id="admin-registered-patients" class="record-list"></div>
-      </div>
+        <!-- Tab 3: Registered Patients -->
+        <div id="admin-tab-patients" class="tab-pane tab-content hidden">
+          <div class="page-header">
+            <div>
+              <h2>Registered Patients Directory</h2>
+              <p class="text-muted">Registered patient accounts across MediVault.</p>
+            </div>
+          </div>
+          <div id="admin-registered-patients" class="record-list"></div>
+        </div>
+      </main>
     </section>
 
   </div>
@@ -461,25 +660,26 @@
   <div id="consent-modal" class="modal-overlay hidden">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3>🔒 Decrypt Patient Medical Vault</h3>
-        <button class="btn btn-sm btn-outline" onclick="UI.closeModal('consent-modal')">✕</button>
+        <h3>Enter Patient Share Code</h3>
+        <button class="btn btn-sm btn-outline" onclick="UI.closeModal('consent-modal')">Close</button>
       </div>
       <div class="modal-body">
-        <p style="margin-bottom: 12px;">
-          You are requesting access to decrypted medical history for:
+        <p style="margin-bottom: 10px;">
+          Starting consultation for:
           <br><strong id="consent-modal-patient-name" style="font-size: 1.05rem; color: var(--primary);">Patient</strong>
         </p>
-        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 16px;">
-          Ask the patient for their active <strong>6-digit Consent PIN</strong>. This action will be recorded in the security audit ledger.
+        <p class="text-muted" style="font-size: 0.85rem; margin-bottom: 14px;">
+          Ask the patient for their active <strong>6-digit Share Code</strong>. This access check is logged in the patient's audit ledger.
         </p>
+        <div id="consent-modal-error" class="inline-alert inline-alert-error hidden"></div>
         <div class="form-group">
-          <label class="form-label" for="consent-pin-input">Temporary 6-Digit PIN *</label>
-          <input type="text" id="consent-pin-input" class="form-control" placeholder="e.g., 123456" maxlength="6" style="font-size: 1.4rem; letter-spacing: 4px; text-align: center; font-family: monospace;">
+          <label class="form-label" for="consent-pin-input">Temporary 6-Digit Share Code *</label>
+          <input type="text" id="consent-pin-input" class="form-control" placeholder="123456" maxlength="6" inputmode="numeric" style="font-size: 1.4rem; letter-spacing: 5px; text-align: center; font-family: monospace;">
         </div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-sm btn-outline" onclick="UI.closeModal('consent-modal')">Cancel</button>
-        <button class="btn btn-sm btn-primary" id="btn-verify-pin">Verify PIN & Decrypt</button>
+        <button class="btn btn-sm btn-primary" id="btn-verify-pin">Verify Code &amp; Open Records</button>
       </div>
     </div>
   </div>
@@ -489,19 +689,19 @@
        MODAL 2: Decrypted Patient Vault History Timeline
        ==================================================================== -->
   <div id="vault-modal" class="modal-overlay hidden">
-    <div class="modal-dialog" style="max-width: 680px;">
+    <div class="modal-dialog" style="max-width: 700px;">
       <div class="modal-header" style="background: var(--success-light); border-bottom-color: #bbf7d0;">
         <div>
-          <h3 id="vault-patient-title" style="color: var(--success-dark);">🔒 Decrypted Patient Vault</h3>
+          <h3 id="vault-patient-title" style="color: var(--success-dark);">Patient Clinical Vault</h3>
           <p id="vault-patient-sub" class="text-muted" style="font-size: 0.82rem;">Patient Details</p>
         </div>
-        <button class="btn btn-sm btn-outline" onclick="UI.closeModal('vault-modal')">✕</button>
+        <button class="btn btn-sm btn-outline" onclick="UI.closeModal('vault-modal')">Close</button>
       </div>
       <div class="modal-body">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
           <h4 style="font-size: 1rem;">Clinical Visit History</h4>
           <button class="btn btn-sm btn-success" onclick="UI.openModal('add-record-modal')">
-            + Add Visit Record & Rx
+            + Add Visit Record &amp; Rx
           </button>
         </div>
         <div id="vault-records-timeline" class="record-list"></div>
@@ -517,21 +717,23 @@
        MODAL 3: Add Clinical Visit Record & Prescription
        ==================================================================== -->
   <div id="add-record-modal" class="modal-overlay hidden">
-    <div class="modal-dialog" style="max-width: 600px;">
+    <div class="modal-dialog" style="max-width: 620px;">
       <div class="modal-header">
-        <h3>+ New Clinical Visit & Prescription</h3>
-        <button class="btn btn-sm btn-outline" onclick="UI.closeModal('add-record-modal')">✕</button>
+        <h3>New Clinical Visit &amp; Prescription</h3>
+        <button class="btn btn-sm btn-outline" onclick="UI.closeModal('add-record-modal')">Close</button>
       </div>
-      <form id="add-record-form">
+      <form id="add-record-form" novalidate>
         <div class="modal-body">
           <div class="form-group">
             <label class="form-label" for="record-diagnosis">Clinical Diagnosis *</label>
-            <input type="text" id="record-diagnosis" class="form-control" placeholder="e.g., Acute Bronchitis" required>
+            <input type="text" id="record-diagnosis" class="form-control" placeholder="e.g., Acute Bronchitis">
+            <div class="field-error" id="err-record-diagnosis"></div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="record-notes">Doctor Notes & Observations *</label>
-            <textarea id="record-notes" class="form-control" placeholder="Clinical observations, vital signs, recommendations..." required></textarea>
+            <label class="form-label" for="record-notes">Doctor Notes &amp; Observations *</label>
+            <textarea id="record-notes" class="form-control" placeholder="Clinical observations, vital signs, recommendations..."></textarea>
+            <div class="field-error" id="err-record-notes"></div>
           </div>
 
           <div style="margin-top: 18px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
@@ -542,9 +744,28 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline" onclick="UI.closeModal('add-record-modal')">Cancel</button>
-          <button type="submit" class="btn btn-sm btn-success">Save Record & Issue Rx</button>
+          <button type="submit" class="btn btn-sm btn-success">Save Record &amp; Issue Rx</button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL 4: In-Page Confirmation Dialog (Replaces browser confirm())
+       ==================================================================== -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">Please Confirm</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="color: var(--text-main); line-height: 1.5;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-outline" id="confirm-modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-sm btn-danger" id="confirm-modal-ok">Confirm</button>
+      </div>
     </div>
   </div>
 

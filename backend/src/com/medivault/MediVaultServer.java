@@ -67,6 +67,7 @@ public class MediVaultServer {
         server.createContext("/api/auth/register", new RegisterHandler());
         server.createContext("/api/hospitals", new HospitalsHandler());
         server.createContext("/api/doctors", new DoctorsHandler());
+        server.createContext("/api/patients", new PatientsHandler());
         server.createContext("/api/admin/doctors", new AdminDoctorsHandler());
         server.createContext("/api/consent/generate", new ConsentGenerateHandler());
         server.createContext("/api/consent/active", new ConsentActiveHandler());
@@ -353,6 +354,32 @@ public class MediVaultServer {
         }
     }
 
+    /** /api/patients - List registered patients for doctor walk-in search & admin directory */
+    static class PatientsHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            if (handlePreflight(exchange)) return;
+            try {
+                List<Patient> patients = patientDAO.findAll();
+                List<Map<String, Object>> list = new ArrayList<>();
+                for (Patient p : patients) {
+                    Map<String, Object> m = new HashMap<>();
+                    m.put("id", p.getUserId());
+                    m.put("name", p.getName());
+                    m.put("email", p.getEmail());
+                    m.put("patientCardId", p.getPatientCardId());
+                    m.put("dob", p.getDob());
+                    m.put("bloodGroup", p.getBloodGroup());
+                    m.put("allergies", p.getAllergies());
+                    list.add(m);
+                }
+                sendJsonResponse(exchange, 200, list);
+            } catch (SQLException e) {
+                sendError(exchange, 500, e.getMessage());
+            }
+        }
+    }
+
     /** /api/admin/doctors - Admin listing & status change */
     static class AdminDoctorsHandler implements HttpHandler {
         @Override
@@ -599,9 +626,14 @@ public class MediVaultServer {
                         // Create appointment
                         int patientId = b.get("patientId").getAsInt();
                         int doctorId = b.get("doctorId").getAsInt();
-                        String date = b.get("date").getAsString();
+                        String date = b.get("date").getAsString().trim();
                         String timeSlot = b.get("timeSlot").getAsString();
                         String reason = b.has("reason") ? b.get("reason").getAsString() : "";
+
+                        if (java.time.LocalDate.parse(date).isBefore(java.time.LocalDate.now())) {
+                            sendError(exchange, 400, "Appointment date cannot be in the past.");
+                            return;
+                        }
 
                         int apptId = appointmentDAO.createAppointment(patientId, doctorId, date, timeSlot, reason);
                         Map<String, Object> res = new HashMap<>();
